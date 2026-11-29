@@ -1,0 +1,499 @@
+#ShellClash-ruleset 最终版（无 GEOIP，无奈飞独立组）
+#dw_cn + dw_cnip 负责国内分流；奈飞合并至国外媒体
+
+proxy-groups:
+  # 主选择
+  - {name: 🚀 节点选择, type: select, proxies: [♻️ 自动选择, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点, 🚀 手动切换, DIRECT]}
+  - {name: 🚀 手动切换, type: select, include-all: true}
+  - {name: ♻️ 自动选择, type: url-test, url: "http://www.gstatic.com/generate_204", interval: 300, tolerance: 50, include-all: true}
+
+  # 漏网之鱼
+  - {name: 🐟 漏网之鱼, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+
+  # 地区节点组
+  - {name: 🇭🇰 香港节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇭🇰|港|hk|hongkong|hong kong)"}
+  - {name: 🇯🇵 日本节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇯🇵|日|东京|大阪|埼玉|九州|仙台|jp|japan)", exclude-filter: "(?i)(尼日利亚|尼日尔|日内瓦)"}
+  - {name: 🇸🇬 狮城节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇸🇬|新加坡|狮城|sg|singapore)"}
+  - {name: 🇹🇼 台湾节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇹🇼|台|tw|taiwan|tai wan)", exclude-filter: "(?i)(仙台|香港)"}
+  - {name: 🇰🇷 韩国节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇰🇷|韩|韓|首尔|kr|kor)"}
+  - {name: 🇺🇸 美国节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇺🇸|美|洛杉矶|圣何塞|西雅图|纽约|波特兰|旧金山|休斯|达拉斯|硅谷|堪萨斯|迈阿密|凤凰城|芝加哥|奥勒姆|us|unitedstates|united states)", exclude-filter: "(?i)(南美|中美|拉美|亚美尼亚|美属)"}
+  - {name: 🌍 其他节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(🇪🇺|欧|德|英|法|荷|俄罗斯|西班牙|意大利|瑞士|瑞典|土耳其|挪威|芬兰|丹麦|比利时|爱尔兰|奥地利|澳大利亚|波兰|葡萄牙|乌克兰|希腊|捷克|匈牙利|罗马尼亚|保加利亚|冰岛|克罗地亚|阿姆斯特丹|印度)"}
+  - {name: 👑 高级节点, type: url-test, tolerance: 50, include-all: true, filter: "(?i)(旗舰|VIP6|高倍|2x|3x|专线)"}
+
+  # Sektor 自定义系列（无 DIRECT）
+  - {name: ☁️ Sektor网盘, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🐦 Sektor社交媒体, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🎬 SektorNFSW, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点,👑 高级节点 ]}
+
+  # 业务功能组
+  - {name: 💬 Ai平台, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🦾 github, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🎮 游戏平台, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 📲 电报消息, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点,👑 高级节点 ]}
+  - {name: 📹 油管视频, type: select, proxies: [🎥 国外媒体, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🎥 国外媒体, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🇬 谷歌服务, type: select, proxies: [🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: Ⓜ️ 微软服务, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🍎 苹果服务, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 📢 谷歌FCM, type: select, proxies: [DIRECT, 🚀 节点选择, ♻️ 自动选择, 🚀 手动切换, 🇭🇰 香港节点, 🇹🇼 台湾节点, 🇺🇸 美国节点, 🇯🇵 日本节点, 🌍 其他节点, 🇰🇷 韩国节点, 🇸🇬 狮城节点, 👑 高级节点]}
+  - {name: 🚫 广告拦截, type: select, proxies: [REJECT, DIRECT]}
+
+rule-providers:
+  # Sektor 自定义
+  sektor_nsfw:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/nfsw.yaml"
+    interval: 259200
+    proxy: DIRECT
+  sektor_drive:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/drive.yaml"
+    interval: 259200
+    proxy: DIRECT
+  sektor_direct:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/direct.yaml"
+    interval: 259200
+    proxy: DIRECT
+  sektor_common:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/common.yaml"
+    interval: 259200
+    proxy: DIRECT
+  sektor_games:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/games.yaml"
+    interval: 259200
+    proxy: DIRECT
+  sektor_social:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/social.yaml"
+    interval: 259200
+    proxy: DIRECT
+  sektor_aistudio:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/VaughnSektor/SektorRules@main/aistudio.yaml"
+    interval: 259200
+    proxy: DIRECT
+
+
+  # DustinWin 系列 
+  dw_gfw:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/gfw.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_cnip:
+    type: http
+    format: mrs
+    behavior: ipcidr
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cnip.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_reject:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ads.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_microsoft:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/microsoft-cn.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_apple:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/apple-cn.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_aistudio:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ai.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_media:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_youtube:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/youtube.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_telegramip:
+    type: http
+    format: mrs
+    behavior: ipcidr
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/telegramip.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_games:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/games.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_mediaip:
+    type: http
+    format: mrs
+    behavior: ipcidr
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/mediaip.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_privateip:
+    type: http
+    format: mrs
+    behavior: ipcidr
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/privateip.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_private:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/private.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_steam:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@refs/heads/meta/geo/geosite/steam@cn.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_google:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_google_fcm:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@refs/heads/meta/geo/geosite/googlefcm.mrs"
+    interval: 86400
+    proxy: DIRECT
+  dw_netflix:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/netflix.mrs"
+    interval: 86400
+    proxy: DIRECT
+
+  # Blackmatrix7 系列 
+  bm_paypal:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PayPal/PayPal.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_microsoftedge:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MicrosoftEdge/MicrosoftEdge.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_discord:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Discord/Discord.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_reddit:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Reddit/Reddit.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_patreon:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Patreon/Patreon.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_epic:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Epic/Epic.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_battlenet:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Blizzard/Blizzard.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_ea:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/EA/EA.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_xbox:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Xbox/Xbox.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_mega:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/MEGA/MEGA.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_pikpak:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/PikPak/PikPak.yaml"
+    interval: 86400
+    proxy: DIRECT
+  bm_twitter:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitter/Twitter.yaml"
+    interval: 86400
+    proxy: DIRECT
+  bm_notion:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Notion/Notion.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_atlassian:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Atlassian/Atlassian.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_samsung:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Samsung/Samsung.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_nintendo:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Nintendo/Nintendo.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_github:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/GitHub/GitHub.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_nvidia:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Nvidia/Nvidia.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_amd:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/AMD/AMD.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_telegram:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Telegram/Telegram.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_twitch:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Twitch/Twitch.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_pixiv:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Pixiv/Pixiv.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_ehentai:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/EHGallery/EHGallery.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_google:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml"
+    interval: 259200
+    proxy: DIRECT
+  bm_docker:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Docker/Docker.yaml"
+    interval: 259200
+    proxy: DIRECT
+  # loyalsoldier 系列
+  loy_googleip:
+    type: http
+    format: text
+    behavior: ipcidr
+    url: "https://cdn.jsdelivr.net/gh/Loyalsoldier/geoip@release/text/google.txt"
+    interval: 259200
+    proxy: DIRECT
+
+
+  # ShellClash 原有 cn
+  cn:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cn.mrs"
+    interval: 600
+    proxy: DIRECT
+  dw_cn:
+    type: http
+    format: mrs
+    behavior: domain
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cn.mrs"
+    interval: 600
+    proxy: DIRECT
+
+rules:
+  # 私有网络
+  - RULE-SET,dw_private,DIRECT
+  - RULE-SET,dw_privateip,DIRECT,no-resolve
+  
+  # 拦截
+  - RULE-SET,dw_reject,🚫 广告拦截
+
+  # 优先直连
+  - RULE-SET,bm_paypal,DIRECT
+  - RULE-SET,sektor_direct,DIRECT
+  - RULE-SET,bm_samsung,DIRECT
+
+  # Sektor 用户自定义规则
+  - RULE-SET,sektor_common,🚀 节点选择
+  - RULE-SET,sektor_social,🐦 Sektor社交媒体
+  - RULE-SET,sektor_nsfw,🎬 SektorNFSW
+  - RULE-SET,sektor_drive,☁️ Sektor网盘
+  - RULE-SET,sektor_games,🎮 游戏平台
+  - RULE-SET,sektor_aistudio,💬 Ai平台
+
+  # 通用仓库专项
+  - RULE-SET,bm_battlenet,🎮 游戏平台
+  - RULE-SET,bm_epic,🎮 游戏平台
+  - RULE-SET,dw_steam,🎮 游戏平台
+  - RULE-SET,bm_ea,🎮 游戏平台
+  - RULE-SET,bm_xbox,🎮 游戏平台
+  - RULE-SET,bm_nintendo,🎮 游戏平台
+  - RULE-SET,bm_amd,🎮 游戏平台
+  - RULE-SET,bm_nvidia,🎮 游戏平台
+  - RULE-SET,dw_games,🎮 游戏平台
+  - RULE-SET,bm_mega,☁️ Sektor网盘
+  - RULE-SET,bm_pikpak,☁️ Sektor网盘
+  - RULE-SET,bm_twitter,🐦 Sektor社交媒体
+  - RULE-SET,bm_reddit,🐦 Sektor社交媒体
+  - RULE-SET,bm_patreon,🚀 节点选择
+  - RULE-SET,bm_discord,🐦 Sektor社交媒体
+  - RULE-SET,bm_github,🦾 github
+  - RULE-SET,bm_docker,🦾 github
+  - RULE-SET,bm_pixiv,🚀 节点选择
+  - RULE-SET,bm_ehentai,🚀 节点选择
+
+  # 业务规则集
+  - RULE-SET,dw_aistudio,💬 Ai平台
+  - RULE-SET,bm_atlassian,🚀 节点选择
+  - RULE-SET,bm_notion,🚀 节点选择
+  - RULE-SET,dw_telegramip,📲 电报消息,no-resolve
+  - RULE-SET,bm_telegram,📲 电报消息
+  - RULE-SET,dw_netflix,🎥 国外媒体
+  - RULE-SET,bm_twitch,🎥 国外媒体
+  - RULE-SET,dw_youtube,📹 油管视频
+  - RULE-SET,dw_microsoft,Ⓜ️ 微软服务
+  - RULE-SET,bm_microsoftedge,Ⓜ️ 微软服务
+  - RULE-SET,dw_google,🇬 谷歌服务
+  - RULE-SET,bm_google,🇬 谷歌服务
+  - RULE-SET,loy_googleip,🇬 谷歌服务,no-resolve
+  - RULE-SET,dw_google_fcm,📢 谷歌FCM
+  - RULE-SET,dw_apple,🍎 苹果服务
+
+  # 独立规则区块
+  - DOMAIN-SUFFIX,gvt1.com,🇬 谷歌服务
+  - DOMAIN-SUFFIX,signalr.net,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,windows.com,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,microsoft.com,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,office.com,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,bing.com,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,msedge.net,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,edge.skype.com,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,visualstudio.com,Ⓜ️ 微软服务
+  - DOMAIN-SUFFIX,vscode-cdn.net,Ⓜ️ 微软服务
+
+  # 最终序列（奈飞媒体合并）
+  - RULE-SET,dw_media,🎥 国外媒体
+  - RULE-SET,dw_mediaip,🎥 国外媒体
+  - RULE-SET,dw_gfw,🚀 节点选择
+
+  # 最终直连
+  - RULE-SET,dw_cn,DIRECT
+  - RULE-SET,dw_cnip,DIRECT
+  - GEOIP,lan,DIRECT
+
+  # 漏网之鱼
+  - MATCH,🐟 漏网之鱼
