@@ -73,7 +73,7 @@ payload:
   - DOMAIN-SUFFIX,stripe.network
   - DOMAIN-SUFFIX,themoviedb.org
   - DOMAIN-SUFFIX,tmdb.org
-  - DOMAIN-SUFFIX,anime1.me
+  - DOMAIN-SUFFIX,anysearch.com
   
 
   # 公共服务
