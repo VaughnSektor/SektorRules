@@ -33,6 +33,7 @@ payload:
   - DOMAIN-KEYWORD,bitwarden
   - DOMAIN-SUFFIX,diversion.dev
   - DOMAIN-SUFFIX,astrbot.app
+  - DOMAIN-SUFFIX,snownative.dpdns.org
 
 # 游戏社区
   - DOMAIN-SUFFIX,eorzeacollection.com
