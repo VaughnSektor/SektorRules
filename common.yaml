@@ -34,6 +34,7 @@ payload:
   - DOMAIN-SUFFIX,diversion.dev
   - DOMAIN-SUFFIX,astrbot.app
   - DOMAIN-SUFFIX,snownative.dpdns.org
+  - DOMAIN-SUFFIX,rainmeow.de
 
 # 游戏社区
   - DOMAIN-SUFFIX,eorzeacollection.com
