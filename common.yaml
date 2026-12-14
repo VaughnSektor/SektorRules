@@ -35,6 +35,8 @@ payload:
   - DOMAIN-SUFFIX,astrbot.app
   - DOMAIN-SUFFIX,snownative.dpdns.org
   - DOMAIN-SUFFIX,rainmeow.de
+  - DOMAIN-SUFFIX,appwork.org
+  - DOMAIN-SUFFIX,jdownloader.org
 
 # 游戏社区
   - DOMAIN-SUFFIX,eorzeacollection.com
