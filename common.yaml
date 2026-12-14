@@ -37,6 +37,7 @@ payload:
   - DOMAIN-SUFFIX,rainmeow.de
   - DOMAIN-SUFFIX,appwork.org
   - DOMAIN-SUFFIX,jdownloader.org
+  - DOMAIN-SUFFIX,openwrt.org
 
 # 游戏社区
   - DOMAIN-SUFFIX,eorzeacollection.com
