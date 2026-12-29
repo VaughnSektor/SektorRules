@@ -374,20 +374,30 @@ rule-providers:
     url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/EHGallery/EHGallery.yaml"
     interval: 259200
     proxy: DIRECT
-  bm_google:
+
+  # Synlence系列
+  sl_google:
     type: http
     format: yaml
     behavior: classical
-    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Google/Google.yaml"
+    url: "https://cdn.jsdelivr.net/gh/SynlenceLab/SynlenceRule@refs/heads/main/Rules/Clash/Google/Google.yaml"
     interval: 259200
     proxy: DIRECT
-  bm_docker:
+  sl_bluesky:
     type: http
     format: yaml
     behavior: classical
-    url: "https://cdn.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Docker/Docker.yaml"
+    url: "https://cdn.jsdelivr.net/gh/SynlenceLab/SynlenceRule@refs/heads/main/Rules/Clash/Bluesky/Bluesky.yaml"
     interval: 259200
     proxy: DIRECT
+  sl_docker:
+    type: http
+    format: yaml
+    behavior: classical
+    url: "https://cdn.jsdelivr.net/gh/SynlenceLab/SynlenceRule@refs/heads/main/Rules/Clash/Docker/Docker.yaml"
+    interval: 259200
+    proxy: DIRECT
+    
   # loyalsoldier 系列
   loy_googleip:
     type: http
@@ -449,10 +459,11 @@ rules:
   - RULE-SET,bm_pikpak,☁️ Sektor网盘
   - RULE-SET,bm_twitter,🐦 Sektor社交媒体
   - RULE-SET,bm_reddit,🐦 Sektor社交媒体
+  - RULE-SET,sl_bluesky,🐦 Sektor社交媒体
   - RULE-SET,bm_patreon,🚀 节点选择
   - RULE-SET,bm_discord,🐦 Sektor社交媒体
   - RULE-SET,bm_github,🦾 github
-  - RULE-SET,bm_docker,🦾 github
+  - RULE-SET,sl_docker,🦾 github
   - RULE-SET,bm_pixiv,🚀 节点选择
   - RULE-SET,bm_ehentai,🚀 节点选择
 
